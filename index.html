@@ -26,18 +26,31 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "Screen Pause",
+    "softwareVersion": "1.6.68",
     "operatingSystem": "macOS 13 or later",
     "applicationCategory": "ProductivityApplication",
     "url": "https://screenpause.melnikov.pl/",
+    "sameAs": "https://apps.apple.com/app/id6806326339",
     "image": "https://screenpause.melnikov.pl/og-v2.png",
     "description": "Offline macOS break timer with full-screen pauses, independent merging work/rest series, Adaptive and Breathing rhythms, and build-verified zero networking.",
-    "offers": {
-      "@type": "Offer",
-      "price": "19.99",
-      "priceCurrency": "USD",
-      "availability": "https://schema.org/InStock",
-      "url": "https://melnikov28.gumroad.com/l/screen-pause-for-macos"
-    },
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Direct DMG (Gumroad)",
+        "price": "19.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://melnikov28.gumroad.com/l/screen-pause-for-macos"
+      },
+      {
+        "@type": "Offer",
+        "name": "Mac App Store (Zero-Permission Sandbox)",
+        "price": "19.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://apps.apple.com/app/id6806326339"
+      }
+    ],
     "author": {
       "@type": "Person",
       "name": "Konstantin Melnikov"
@@ -74,7 +87,7 @@
         <p class="hero-intro">Choose your timing. Once a pause begins, Screen Pause covers every display until it ends — so you actually step away.</p>
         <div class="edition-notes" aria-label="Editions">
           <p><strong>Direct DMG:</strong> The Direct DMG edition blocks normal keyboard, mouse and trackpad input system-wide.</p>
-          <p><strong>Mac App Store (coming soon):</strong> The Mac App Store edition uses active full-screen pause windows with local commands and no extra permissions.</p>
+          <p><strong>Mac App Store:</strong> The Mac App Store edition uses active full-screen pause windows with local commands and no extra permissions.</p>
         </div>
         <p class="hero-control">Need to stop in an emergency? <kbd>Control–Option–Command–Escape</kbd> releases the pause.</p>
         <div class="store-links" aria-label="Get Screen Pause">
@@ -82,9 +95,13 @@
             <span>Get Direct DMG on Gumroad <span class="store-price">— $19.99</span></span>
             <span aria-hidden="true">↗</span>
           </a>
+          <a class="store-button store-button-secondary" href="https://apps.apple.com/app/id6806326339" target="_blank" rel="noopener">
+            <span>Mac App Store <span class="store-price">— $19.99</span></span>
+            <span aria-hidden="true">↗</span>
+          </a>
         </div>
         <p class="purchase-note">USD · One-time purchase · No subscription · No account</p>
-        <p class="mas-note">Prefer the zero-permission Mac App Store edition? Currently in Apple review — <a href="mailto:kmelnikov+screenpause@gmail.com?subject=Notify%20me%20when%20Screen%20Pause%20is%20on%20the%20Mac%20App%20Store">email me when it launches →</a></p>
+        <p class="mas-note">Direct DMG blocks input system-wide (Team 5/10-Packs on Gumroad). Mac App Store runs in App Sandbox with zero permissions — ideal for corporate/MDM Macs.</p>
         <div class="hero-actions">
           <button class="text-button" data-open-demo type="button">Try a 10-second preview <span aria-hidden="true">→</span></button>
           <a class="hero-how text-link" href="#demo-video">Watch 25-second tour <span aria-hidden="true">↓</span></a>
@@ -298,7 +315,7 @@
       <div class="faq-list">
         <details id="purchase-value">
           <summary>Why pay $19.99 for Screen Pause?</summary>
-          <p>Screen Pause is for people who notice break reminders but keep working anyway. It helps you follow through on the pause you chose: once it starts, every display is covered until it ends (with system-wide input blocking in the Direct DMG edition, or active full-screen pause windows in the upcoming Mac App Store edition) and an emergency release remains available. Independent series coordinate short and long breaks, preserving progress and merging pauses that fall due together. $19.99 is a one-time purchase with no subscription.</p>
+          <p>Screen Pause is for people who notice break reminders but keep working anyway. It helps you follow through on the pause you chose: once it starts, every display is covered until it ends (with system-wide input blocking in the Direct DMG edition, or active full-screen pause windows in the Mac App Store edition) and an emergency release remains available. Independent series coordinate short and long breaks, preserving progress and merging pauses that fall due together. $19.99 is a one-time purchase with no subscription.</p>
         </details>
         <details>
           <summary>Can I end a pause early?</summary>
@@ -306,7 +323,7 @@
         </details>
         <details>
           <summary>What access does the Mac app need?</summary>
-          <p>Both editions require macOS 13 or later. The Direct DMG edition requires Accessibility and Input Monitoring permissions to suppress input system-wide during a pause. The upcoming Mac App Store edition runs in App Sandbox and requires neither Accessibility nor Input Monitoring. After installing either edition, run the 10-second test in Settings → Access before a longer break. Input contents are never stored.</p>
+          <p>Both editions require macOS 13 or later. The Direct DMG edition requires Accessibility and Input Monitoring permissions to suppress input system-wide during a pause. The Mac App Store edition runs in App Sandbox and requires neither Accessibility nor Input Monitoring. After installing either edition, run the 10-second test in Settings → Access before a longer break. Input contents are never stored.</p>
         </details>
         <details>
           <summary>Will it interrupt a presentation or recording?</summary>
@@ -318,7 +335,7 @@
         </details>
         <details>
           <summary>What do I get after purchase?</summary>
-          <p>A Gumroad receipt with access to the Mac download: a signed and notarized DMG containing Screen Pause, an Applications shortcut and setup instructions. No subscription or app account is needed. <a href="/support#download">Download and installation help →</a></p>
+          <p>On Gumroad, you get a receipt with access to the signed and notarized Direct DMG containing Screen Pause, an Applications shortcut and setup instructions (plus Team 5/10-Pack options). On the Mac App Store, Screen Pause installs and updates directly through Apple’s App Store in App Sandbox with zero extra permissions. No subscription or app account is needed for either edition. <a href="/support#download">Download and installation help →</a></p>
         </details>
         <details>
           <summary>Where do I get help or an updated download?</summary>
@@ -340,11 +357,11 @@
 
     <section class="closing" id="get">
       <div class="shell closing-inner">
-        <p class="section-label">Screen Pause for macOS · Direct DMG setup</p>
+        <p class="section-label">Screen Pause for macOS · Two editions, one price</p>
         <h2>Make room<br><em>for your next break.</em></h2>
-        <ol class="purchase-steps" aria-label="Gumroad Direct DMG setup">
-          <li><strong>Download from your receipt</strong><span>Gumroad emails access to your signed and notarized Direct DMG installer (the upcoming Mac App Store edition installs from the Store without extra permissions).</span></li>
-          <li><strong>Install and test</strong><span>Move the Direct DMG app to Applications, grant Accessibility and Input Monitoring, then run the 10-second test.</span></li>
+        <ol class="purchase-steps" aria-label="Screen Pause setup">
+          <li><strong>Choose your edition</strong><span>Get the signed and notarized Direct DMG on Gumroad (system-wide input blocking + Team Packs) or install the sandboxed edition directly from the Mac App Store.</span></li>
+          <li><strong>Install and test</strong><span>For Direct DMG, move to Applications and grant Accessibility + Input Monitoring. For Mac App Store, just open and run the 10-second test — zero extra permissions needed.</span></li>
           <li><strong>Choose your first pause</strong><span>Start manually or set up one series. Everything runs locally on your Mac.</span></li>
         </ol>
         <div class="store-links" aria-label="Get Screen Pause">
@@ -352,9 +369,13 @@
             <span>Get Direct DMG on Gumroad <span class="store-price">— $19.99</span></span>
             <span aria-hidden="true">↗</span>
           </a>
+          <a class="store-button store-button-secondary" href="https://apps.apple.com/app/id6806326339" target="_blank" rel="noopener">
+            <span>Mac App Store <span class="store-price">— $19.99</span></span>
+            <span aria-hidden="true">↗</span>
+          </a>
         </div>
         <p class="purchase-note">USD · One-time purchase · macOS 13+ · Apple silicon &amp; Intel</p>
-        <p class="mas-note mas-note-center">Prefer the zero-permission Mac App Store edition? Currently in Apple review — <a href="mailto:kmelnikov+screenpause@gmail.com?subject=Notify%20me%20when%20Screen%20Pause%20is%20on%20the%20Mac%20App%20Store">email me when it launches →</a></p>
+        <p class="mas-note mas-note-center">Both editions pass the same build-verified zero-network check. Need team licenses? 5-Pack ($79) and 10-Pack ($149) are available on Gumroad.</p>
         <a class="closing-help text-link" href="/support">Installation &amp; purchase support <span aria-hidden="true">→</span></a>
       </div>
     </section>

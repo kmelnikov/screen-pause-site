@@ -55,11 +55,11 @@ kbd { font: inherit; overflow-wrap: anywhere; color: var(--ink); }
 .hero-how { margin-top: 0; }
 .hero-intro { max-width: 590px; color: var(--ink-soft); font-size: 1.125rem; line-height: 1.7; }
 .store-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.store-button { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; min-height: 54px; padding: 13px 18px; border: 1px solid var(--coral); border-radius: 10px; background: var(--coral); color: var(--warm-white); font-size: 1rem; font-weight: 600; }
+.store-button { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; min-height: 54px; padding: 13px 18px; border: 1px solid var(--coral); border-radius: 10px; background: var(--coral); color: var(--warm-white); font-size: 1rem; font-weight: 600; transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
 a.store-button:hover { background: #9d3523; border-color: #9d3523; }
+.store-button-secondary { border-color: var(--ink); background: var(--warm-white); color: var(--ink); }
+a.store-button-secondary:hover { background: var(--ink); border-color: var(--ink); color: var(--warm-white); }
 .store-price { white-space: nowrap; }
-.store-coming-soon { background: transparent; border-color: var(--line); color: var(--ink-soft); font-size: 0.875rem; cursor: not-allowed; }
-.store-status { font-weight: 400; }
 .purchase-note { margin: 14px 0 0; color: var(--ink-soft); font-size: 0.875rem; }
 .mas-note { margin: 8px 0 0; max-width: 560px; color: var(--ink-soft); font-size: 0.875rem; line-height: 1.5; }
 .mas-note a { color: var(--ink); border-bottom: 1px solid currentColor; font-weight: 600; }
@@ -268,6 +268,7 @@ a.store-button:hover { background: #9d3523; border-color: #9d3523; }
   .hero h1 { font-size: clamp(2.65rem, 10.5vw, 4.3rem); }
   .hero-intro { font-size: 1.0625rem; }
   .edition-notes { grid-template-columns: 1fr; }
+  .store-links .store-button { flex: 1 1 100%; }
   .app-stage { padding-block: 24px; max-width: 488px; margin-inline: auto; }
   .facts-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .how-section, .rhythms-section, .faq-section { padding-block: 64px; }

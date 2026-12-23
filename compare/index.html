@@ -74,7 +74,7 @@
             </tr>
             <tr>
               <th scope="row">Permissions &amp; corporate/MDM Macs</th>
-              <td class="col-highlight"><strong>Two editions:</strong> Direct DMG (Accessibility + Input Monitoring) or sandboxed Mac App Store edition (<em>in review</em>, zero extra permissions)</td>
+              <td class="col-highlight"><strong>Two editions:</strong> Direct DMG (Accessibility + Input Monitoring) or sandboxed Mac App Store edition (zero extra permissions)</td>
               <td>Direct / MAS / Setapp; standard macOS permissions for smart detection</td>
               <td>Direct macOS app; uses system permissions for input locking</td>
               <td>Cross-platform (Electron); standard desktop overlay</td>
@@ -124,7 +124,7 @@
         </table>
       </div>
       <p class="compare-footnote">
-        Competitor details reflect public product pages as of November 2026 and may change over time.
+        Competitor details reflect public product pages as of December 2026 and may change over time.
         If something here is outdated, email <a href="mailto:kmelnikov+screenpause@gmail.com?subject=Compare%20page%20correction">kmelnikov+screenpause@gmail.com</a>.
       </p>
     </section>
@@ -151,7 +151,8 @@
       <h2 id="verify-title">Verify the zero-network claim yourself</h2>
       <p class="compare-copy">
         Screen Pause does not just promise zero telemetry in a privacy policy — our release test suite fails the build if
-        <code>CFNetwork</code>, <code>Network.framework</code>, <code>WebKit</code>, or socket/URL session symbols are linked.
+        <code>CFNetwork</code>, <code>Network.framework</code>, <code>WebKit</code>, or socket/URL session symbols are linked
+        (verified on both Direct DMG and Mac App Store builds).
         After installing Screen Pause, you can check the binary directly in Terminal:
       </p>
       <pre class="verify-code"><code>otool -L "/Applications/Screen Pause.app/Contents/MacOS/ScreenPause"
@@ -169,9 +170,13 @@ nm -u "/Applications/Screen Pause.app/Contents/MacOS/ScreenPause" | grep -E "NSU
           <span>Get Direct DMG on Gumroad <span class="store-price">— $19.99</span></span>
           <span aria-hidden="true">↗</span>
         </a>
+        <a class="store-button store-button-secondary" href="https://apps.apple.com/app/id6806326339" target="_blank" rel="noopener">
+          <span>Mac App Store <span class="store-price">— $19.99</span></span>
+          <span aria-hidden="true">↗</span>
+        </a>
       </div>
-      <p class="purchase-note">USD · One-time purchase · Signed &amp; notarized DMG · Apple silicon &amp; Intel</p>
-      <p class="mas-note">Prefer the zero-permission Mac App Store edition? Currently in Apple review — <a href="mailto:kmelnikov+screenpause@gmail.com?subject=Notify%20me%20when%20Screen%20Pause%20is%20on%20the%20Mac%20App%20Store">email me when it launches →</a></p>
+      <p class="purchase-note">USD · One-time purchase · Apple silicon &amp; Intel · Direct DMG or zero-permission Mac App Store</p>
+      <p class="mas-note">Need team licenses? Gumroad offers itemized receipts plus Team 5-Pack ($79) and 10-Pack ($149).</p>
     </section>
   </main>
 

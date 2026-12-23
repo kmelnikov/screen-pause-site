@@ -50,26 +50,40 @@ test("all four pages use screenpause.melnikov.pl, have zero chatgpt.site links, 
   }
 });
 
-test("home page removes disabled MAS button leak, uses cookieless UTM attribution, valid JSON-LD, and preserves anchors", async () => {
+test("home page links live Mac App Store edition, uses cookieless UTM attribution, valid JSON-LD, and preserves anchors", async () => {
   const home = await read("index.html");
   assert.match(home, /Direct DMG edition blocks normal keyboard, mouse and trackpad input/);
   assert.match(home, /Mac App Store edition uses active full-screen pause windows/);
   assert.match(home, /requires neither Accessibility nor Input Monitoring/);
-  assert.match(home, /aria-label="Gumroad Direct DMG setup"/);
+  assert.match(home, /aria-label="Screen Pause setup"/);
   assert.match(home, /<script src="\/demo\.js" defer><\/script>/);
   assert.match(home, /id="demo-video"/);
   assert.match(home, /src="\/demo-25s\.mp4"/);
   assert.match(home, /src="\/demo-25s\.webm"/);
   assert.match(home, /poster="\/demo-25s-poster\.jpg"/);
-  assert.doesNotMatch(home, /apps\.apple\.com/);
+  const masTags = [...home.matchAll(/<a\b[^>]*class="store-button store-button-secondary"[^>]*href="https:\/\/apps\.apple\.com\/app\/id6806326339"[^>]*>/g)];
+  assert.equal(masTags.length, 2);
+  assert.doesNotMatch(home, /coming soon|currently in apple review|upcoming mac app store/i);
   assert.doesNotMatch(home, /store-coming-soon/);
   assert.doesNotMatch(home, /lifetime updates|free updates forever|money-back guarantee|unlimited devices/i);
+
+  const css = await read("styles.css");
+  assert.match(css, /\.store-button-secondary\b/);
+  assert.doesNotMatch(css, /\.store-coming-soon\b/);
 
   const ldMatch = home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   assert.ok(ldMatch, "Missing JSON-LD block on home page");
   const ld = JSON.parse(ldMatch[1]);
   assert.equal(ld["@type"], "SoftwareApplication");
-  assert.equal(ld.offers.price, "19.99");
+  assert.equal(ld.softwareVersion, "1.6.68");
+  assert.equal(ld.sameAs, "https://apps.apple.com/app/id6806326339");
+  assert.ok(Array.isArray(ld.offers) && ld.offers.length === 2, "Expected 2 JSON-LD offers (Gumroad + MAS)");
+  for (const offer of ld.offers) {
+    assert.equal(offer.price, "19.99");
+    assert.equal(offer.priceCurrency, "USD");
+  }
+  assert.ok(ld.offers.some((o) => o.url.includes("melnikov28.gumroad.com")));
+  assert.ok(ld.offers.some((o) => o.url === "https://apps.apple.com/app/id6806326339"));
 
   const gumroadTags = [...home.matchAll(/<a\b[^>]*href="(https:\/\/melnikov28\.gumroad\.com\/l\/screen-pause-for-macos\?[^"]+)"[^>]*>/g)];
   assert.equal(gumroadTags.length, 3);
@@ -92,6 +106,8 @@ test("compare page covers key alternatives, zero-network verification, and attri
   }
   const gumroadLinks = [...compare.matchAll(/href="(https:\/\/melnikov28\.gumroad\.com\/l\/screen-pause-for-macos\?[^"]+)"/g)];
   assert.equal(gumroadLinks.length, 2);
+  assert.match(compare, /class="store-button store-button-secondary"[^>]*href="https:\/\/apps\.apple\.com\/app\/id6806326339"/);
+  assert.doesNotMatch(compare, /currently in apple review|<em>in review<\/em>/i);
   assert.doesNotMatch(compare, /noreferrer/);
 });
 
@@ -105,6 +121,8 @@ test("support and privacy pages preserve anchors, zero-TCC App Store wording, an
   assert.match(support, /href="#end-pause">End a pause now<\/a>/);
   assert.match(support, /<section id="end-pause">/);
   assert.match(support, /No Accessibility or[\s\S]*Input Monitoring permissions are required/);
+  assert.match(support, /https:\/\/apps\.apple\.com\/app\/id6806326339/);
+  assert.doesNotMatch(support, /coming soon/i);
   for (const match of support.matchAll(/href="#([^"\s]+)"/g)) {
     assert.ok(support.includes(`id="${match[1]}"`), `Missing support anchor: ${match[1]}`);
   }
