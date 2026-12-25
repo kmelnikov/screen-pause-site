@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import test from "node:test";
+import { extractPageView, onRequest } from "../functions/_middleware.js";
 
 const root = new URL("../", import.meta.url);
 const read = (rel) => readFile(new URL(rel, root), "utf8");
@@ -142,4 +143,39 @@ test("support and privacy pages preserve anchors, include Apple purchase help, b
   for (const match of support.matchAll(/href="#([^"\s]+)"/g)) {
     assert.ok(support.includes(`id="${match[1]}"`), `Missing support anchor: ${match[1]}`);
   }
+});
+
+test("Cloudflare Pages server-side middleware logs non-PII pageviews, filters bots/assets, and leaves responses untouched", async () => {
+  const req = new Request("https://screenpause.melnikov.pl/compare?utm_source=hn&utm_campaign=launch", {
+    headers: {
+      "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)",
+      referer: "https://news.ycombinator.com/item?id=123",
+    },
+  });
+  const point = extractPageView(req);
+  assert.deepEqual(point, {
+    blobs: ["/compare/", "news.ycombinator.com", "hn", "launch", "UNKNOWN"],
+    doubles: [1],
+    indexes: ["/compare/"],
+  });
+
+  const botReq = new Request("https://screenpause.melnikov.pl/", {
+    headers: { "user-agent": "Googlebot/2.1" },
+  });
+  assert.equal(extractPageView(botReq), null);
+
+  const assetReq = new Request("https://screenpause.melnikov.pl/styles.css", {
+    headers: { "user-agent": "Mozilla/5.0 (Macintosh)" },
+  });
+  assert.equal(extractPageView(assetReq), null);
+
+  const recorded = [];
+  const res = await onRequest({
+    request: req,
+    env: { PAGE_LOGS: { writeDataPoint: (dp) => recorded.push(dp) } },
+    next: async () => new Response("ok", { status: 200 }),
+  });
+  assert.equal(res.status, 200);
+  assert.equal(recorded.length, 1);
+  assert.equal(recorded[0].blobs[0], "/compare/");
 });
