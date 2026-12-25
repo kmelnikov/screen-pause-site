@@ -4,15 +4,39 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Support — Screen Pause</title>
-  <meta name="description" content="Contact the Screen Pause developer, set up your Mac, restore permissions and find help for the Mac App Store or direct edition.">
-  <link rel="canonical" href="https://screenpause.melnikov.pl/support">
+  <meta name="description" content="Emergency pause release, first-launch permissions, downloads, updates and purchase help for Screen Pause (Direct DMG and Mac App Store).">
+  <link rel="canonical" href="https://screenpause.melnikov.pl/support/">
   <link rel="icon" href="/icon.png">
   <link rel="apple-touch-icon" href="/icon.png">
+  <meta property="og:title" content="Support — Screen Pause">
+  <meta property="og:description" content="Emergency pause release, first-launch permissions, downloads, updates and purchase help for Screen Pause.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://screenpause.melnikov.pl/support/">
+  <meta property="og:site_name" content="Screen Pause">
+  <meta property="og:image" content="https://screenpause.melnikov.pl/og-v2.png">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <main class="legal-page">
-    <a class="legal-back" href="/">← Screen Pause</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="nav-wrap" id="top">
+    <header class="nav shell">
+      <a class="brand" href="/" aria-label="Screen Pause home">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>Screen Pause
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/#how-it-works">How it works</a>
+        <a href="/#features">Series</a>
+        <a href="/#editions">Editions</a>
+        <a href="/compare/">Compare</a>
+        <a href="/#questions">FAQ</a>
+        <a href="/support/" aria-current="page">Support</a>
+      </nav>
+      <a class="nav-buy" href="/#editions">Choose edition · $19.99</a>
+    </header>
+  </div>
+
+  <main id="main" class="legal-page">
     <p class="section-label">Support</p>
     <h1>A quiet pause should be simple.</h1>
     <p class="legal-lead">
@@ -28,12 +52,22 @@
       <a href="#purchase-help">Purchase help</a>
     </nav>
 
+    <section id="end-pause">
+      <h2>Ending a pause</h2>
+      <p>
+        A pause ends automatically when its bounded timer reaches zero. To
+        end it early in an emergency, press <kbd>Control–Option–Command–Escape</kbd>.
+        An emergency release is not recorded as completed rest and suspends
+        Auto Pause until you resume it manually.
+      </p>
+    </section>
+
     <section id="contact">
       <h2>Contact the developer</h2>
       <p>
         For help with Screen Pause or a question before buying, email
         <a href="mailto:kmelnikov+screenpause@gmail.com?subject=Screen%20Pause%20support">kmelnikov+screenpause@gmail.com</a>.
-        This address supports both the Mac App Store and direct editions.
+        This address supports both the Mac App Store and Direct DMG editions.
         You do not need a Gumroad purchase, receipt or account to contact me.
       </p>
       <p>
@@ -67,30 +101,18 @@
       </p>
     </section>
 
-    <section id="end-pause">
-      <h2>Ending a pause</h2>
-      <p>
-        A pause ends automatically when its bounded timer reaches zero. To
-        end it early, press <kbd>Control–Option–Command–Escape</kbd>.
-        An emergency release is not recorded as completed rest and suspends
-        Auto Pause until it is resumed manually.
-      </p>
-    </section>
-
     <section id="download">
       <h2>Downloads and updates</h2>
       <p>
-        <strong>Mac App Store edition:</strong> install and update through the
-        <a href="https://apps.apple.com/app/id6806326339" target="_blank" rel="noopener">Mac App Store</a>.
-        TestFlight testers should install and update through TestFlight.
-        A Gumroad download is the separate direct edition.
+        <strong>Mac App Store edition:</strong> install and update directly through the
+        <a data-mas-slot="site" href="https://apps.apple.com/app/apple-store/id6806326339?pt=129210440&amp;ct=site&amp;mt=8" target="_blank" rel="noopener">Mac App Store</a>.
       </p>
       <p>
-        <strong>Direct edition:</strong> open your Gumroad receipt email and
-        select <strong>View Content</strong> to access your purchase.
-        Download the DMG and open it. It contains Screen Pause, an Applications
+        <strong>Direct DMG edition:</strong> open your Gumroad receipt email and
+        select <strong>View Content</strong> to access your purchase (or buy on
+        <a data-gumroad-slot="support" href="https://melnikov28.gumroad.com/l/screen-pause-for-macos?utm_source=screenpause_site&amp;utm_medium=web&amp;utm_campaign=site&amp;utm_content=support" target="_blank" rel="noopener">Gumroad</a>).
+        Download the signed and notarized DMG and open it. It contains Screen Pause, an Applications
         shortcut, Getting Started instructions and the privacy statement.
-        The direct installer is signed and notarized.
       </p>
       <p>
         You do not need a Gumroad account to buy or download. If you use an
@@ -98,22 +120,20 @@
         <a href="https://gumroad.com/help/article/199-how-do-i-access-my-purchase" target="_blank" rel="noopener noreferrer">Gumroad’s download instructions</a>.
       </p>
       <p>
-        If an updated download is available, quit Screen Pause before
-        installing it. Use the same receipt’s View Content link or your
-        Gumroad Library to find the files currently available for your purchase.
+        When an updated Direct DMG is available, quit Screen Pause before
+        installing it and replace the copy in Applications.
       </p>
     </section>
 
     <section>
       <h2>Reinstalling and restoring permissions</h2>
       <p>
-        Keep the edition you installed: use the Mac App Store for its edition
-        and TestFlight for a test build. Avoid keeping several copies of
+        Keep the edition you installed and avoid keeping several copies of
         Screen Pause in Applications. Copies from different channels can
         require separate permission approval even when their names match.
       </p>
       <p>
-        For the direct edition, keep the app in Applications and replace the
+        For the Direct DMG edition, keep the app in Applications and replace the
         previous copy in the same location. If a permission no longer says
         Granted, remove the stale Screen Pause entry from that Privacy &amp;
         Security list, add the current application again, and run the
@@ -126,31 +146,33 @@
       <p>
         For questions about using either edition, use the
         <a href="#contact">developer contact above</a>.
-        Purchases and downloads are handled by the store you used.
+        Billing, receipts and store refund requests are handled by the store you used.
       </p>
       <p>
-        <strong>Bought the direct edition?</strong> Reply directly to your
-        Gumroad receipt email to contact the developer about your purchase,
-        including refund questions. Missing your receipt or unable to
+        <strong>Bought on the Mac App Store?</strong> Use
+        <a href="https://support.apple.com/en-us/118223" target="_blank" rel="noopener noreferrer">Apple’s App Store refund and purchase help</a>
+        for billing or refund requests handled by Apple.
+      </p>
+      <p>
+        <strong>Bought the Direct DMG on Gumroad?</strong> Reply directly to your
+        Gumroad receipt email to contact the developer about your purchase. Missing your receipt or unable to
         download? Start with
-        <a href="https://gumroad.com/help/article/195-theres-an-issue-with-my-purchase" target="_blank" rel="noopener noreferrer">Gumroad’s purchase help</a>.
-        <a href="https://gumroad.com/help/article/20-how-do-i-contact-gumroad.html" target="_blank" rel="noopener noreferrer">Gumroad support</a> can help with checkout and access to your files.
+        <a href="https://gumroad.com/help/article/195-theres-an-issue-with-my-purchase" target="_blank" rel="noopener noreferrer">Gumroad’s purchase help</a>
+        or <a href="https://gumroad.com/help/article/20-how-do-i-contact-gumroad.html" target="_blank" rel="noopener noreferrer">Gumroad support</a>.
       </p>
     </section>
 
     <section>
-      <h2>Direct download and Mac App Store</h2>
+      <h2>Direct DMG and Mac App Store differences</h2>
       <p>
-        The direct edition is available through Gumroad, and the sandboxed Mac
-        App Store edition is available on the
-        <a href="https://apps.apple.com/app/id6806326339" target="_blank" rel="noopener">Mac App Store</a>.
-        The direct-download build uses Accessibility
-        and Input Monitoring for system-wide input suppression and can manage
-        active system media and safely restorable keyboard backlight state.
-        The Mac App Store build runs inside App Sandbox without Accessibility
-        or Input Monitoring permissions, uses standard macOS full-screen pause
-        windows, leaves media playback and keyboard backlight under macOS
-        control, and does not infer rest from ordinary input inactivity.
+        The Direct DMG edition uses Accessibility and Input Monitoring for
+        system-wide input suppression, can manage active system media and
+        safely restorable keyboard backlight state, and counts ordinary idle
+        input inactivity as rest. The Mac App Store edition runs inside App
+        Sandbox without Accessibility or Input Monitoring permissions, uses
+        standard macOS full-screen pause windows, leaves media playback and
+        keyboard backlight under macOS control, and does not infer rest from
+        ordinary input inactivity. <a href="/compare/#editions">See the full edition comparison →</a>
       </p>
     </section>
 
@@ -160,9 +182,22 @@
         Screen Pause has no account, analytics, advertising, telemetry, or
         network communication. Settings and timing records stay on the Mac.
         Input contents and application names are never stored. Read the
-        <a href="/privacy">full privacy statement</a>.
+        <a href="/privacy/">full privacy statement</a>.
       </p>
     </section>
   </main>
+
+  <footer class="footer shell">
+    <a class="brand" href="/">Screen Pause</a>
+    <p>Made by Konstantin Melnikov.</p>
+    <nav aria-label="Footer navigation">
+      <a href="/compare/">Compare</a>
+      <a href="/#evidence">Research</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/support/">Support</a>
+    </nav>
+  </footer>
+
+  <script src="/demo.js" defer></script>
 </body>
 </html>

@@ -4,15 +4,39 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy — Screen Pause</title>
-  <meta name="description" content="How Screen Pause keeps settings, timing records and feedback on your Mac without accounts or tracking.">
-  <link rel="canonical" href="https://screenpause.melnikov.pl/privacy">
+  <meta name="description" content="How Screen Pause keeps settings, timing records and feedback on your Mac without accounts, telemetry or network frameworks — plus how to verify the binary yourself.">
+  <link rel="canonical" href="https://screenpause.melnikov.pl/privacy/">
   <link rel="icon" href="/icon.png">
   <link rel="apple-touch-icon" href="/icon.png">
+  <meta property="og:title" content="Privacy — Screen Pause">
+  <meta property="og:description" content="Zero accounts, zero telemetry, zero linked networking frameworks, and zero website tracking scripts.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://screenpause.melnikov.pl/privacy/">
+  <meta property="og:site_name" content="Screen Pause">
+  <meta property="og:image" content="https://screenpause.melnikov.pl/og-v2.png">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <main class="legal-page">
-    <a class="legal-back" href="/">← Screen Pause</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="nav-wrap" id="top">
+    <header class="nav shell">
+      <a class="brand" href="/" aria-label="Screen Pause home">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>Screen Pause
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/#how-it-works">How it works</a>
+        <a href="/#features">Series</a>
+        <a href="/#editions">Editions</a>
+        <a href="/compare/">Compare</a>
+        <a href="/#questions">FAQ</a>
+        <a href="/support/">Support</a>
+      </nav>
+      <a class="nav-buy" href="/#editions">Choose edition · $19.99</a>
+    </header>
+  </div>
+
+  <main id="main" class="legal-page">
     <p class="section-label">Privacy</p>
     <h1>Everything stays on your Mac.</h1>
     <p class="legal-lead">
@@ -21,10 +45,42 @@
       communication.
     </p>
 
+    <section id="verify">
+      <h2>Build-verified zero networking</h2>
+      <p>
+        Every release build (Direct DMG and Mac App Store, Apple silicon and
+        Intel) runs an automated test that fails the build if
+        <code>CFNetwork</code>, <code>Network.framework</code>,
+        <code>WebKit</code>, or socket/URLSession symbols are linked into the
+        app binary. Static symbol inspection confirms zero linked network
+        libraries and backs up our zero-telemetry commitment. After installing
+        Screen Pause, you can inspect the binary directly in Terminal:
+      </p>
+      <div class="verify-wrap">
+        <pre class="verify-code" id="privacy-verify-cmd"><code>otool -L "/Applications/Screen Pause.app/Contents/MacOS/ScreenPause"
+nm -u "/Applications/Screen Pause.app/Contents/MacOS/ScreenPause" | grep -E "NSURLSession|CFNetwork|socket|connect"</code></pre>
+        <button class="copy-btn" type="button" data-copy-target="privacy-verify-cmd">Copy</button>
+      </div>
+      <p>
+        The second command prints nothing.
+      </p>
+    </section>
+
+    <section id="website">
+      <h2>This website</h2>
+      <p>
+        <code>screenpause.melnikov.pl</code> uses zero cookies, zero
+        client-side analytics or tracking pixels, and zero third-party scripts
+        or web fonts. Outbound store links pass only standard campaign
+        parameters (<code>utm_*</code>) in the link URL when you choose to visit
+        Gumroad or the Mac App Store.
+      </p>
+    </section>
+
     <section>
       <h2>Input permissions</h2>
       <p>
-        In the direct-download build, macOS Accessibility and Input Monitoring
+        In the Direct DMG build, macOS Accessibility and Input Monitoring
         permissions are required solely to discard keyboard, mouse, trackpad,
         scroll, and media-key events during an active pause. Event contents
         are not recorded, inspected for text, written to disk, or transmitted.
@@ -66,7 +122,7 @@
     <section>
       <h2>Media</h2>
       <p>
-        The direct-download build reads only whether macOS reports system
+        The Direct DMG build reads only whether macOS reports system
         media as playing, so passive playback is not classified as rest and
         playback can be paused during a break. It does not read or store
         titles, artists, URLs, artwork, or playback history. The Mac App
@@ -78,7 +134,7 @@
       <h2>Absence detection</h2>
       <p>
         A qualifying absence is derived only from elapsed time since the last
-        keyboard, mouse, or trackpad event. In the direct build, active media
+        keyboard, mouse, or trackpad event. In the Direct DMG build, active media
         playback prevents an absence from being classified as rest. In the
         Mac App Store build, ordinary input inactivity is not inferred as
         rest; explicit system sleep can count.
@@ -86,21 +142,28 @@
     </section>
 
     <section>
-      <h2>Scope</h2>
+      <h2>Scope &amp; support</h2>
       <p>
         This statement applies to Screen Pause 1.6.68. All records remain on
-        the Mac and are never transmitted. The fixed 10-second
-        test pause is not added to Today or Pause History.
-      </p>
-    </section>
-
-    <section>
-      <h2>Support</h2>
-      <p>
-        Installation, permission, and emergency-release instructions are
-        available on the <a href="/support">public support page</a>.
+        the Mac and are never transmitted. The fixed 10-second test pause is
+        not added to Today or Pause History. Installation, permission, and
+        emergency-release instructions are on the
+        <a href="/support/">public support page</a>.
       </p>
     </section>
   </main>
+
+  <footer class="footer shell">
+    <a class="brand" href="/">Screen Pause</a>
+    <p>Made by Konstantin Melnikov.</p>
+    <nav aria-label="Footer navigation">
+      <a href="/compare/">Compare</a>
+      <a href="/#evidence">Research</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/support/">Support</a>
+    </nav>
+  </footer>
+
+  <script src="/demo.js" defer></script>
 </body>
 </html>

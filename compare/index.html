@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Compare Screen Pause — vs LookAway, StandLock, Stretchly &amp; Time Out</title>
   <meta name="description" content="Honest comparison of macOS break reminder apps: Screen Pause vs LookAway, StandLock, Stretchly and Time Out on pricing, permissions, privacy, schedules and enforcement.">
-  <link rel="canonical" href="https://screenpause.melnikov.pl/compare">
+  <link rel="canonical" href="https://screenpause.melnikov.pl/compare/">
   <link rel="icon" href="/icon.png">
   <link rel="apple-touch-icon" href="/icon.png">
   <meta property="og:title" content="Compare Screen Pause — vs LookAway, StandLock, Stretchly &amp; Time Out">
   <meta property="og:description" content="Honest side-by-side comparison of macOS break apps across pricing, TCC permissions, zero-network verification, merging series and adaptive rhythms.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://screenpause.melnikov.pl/compare">
+  <meta property="og:url" content="https://screenpause.melnikov.pl/compare/">
   <meta property="og:site_name" content="Screen Pause">
   <meta property="og:image" content="https://screenpause.melnikov.pl/og-v2.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -31,11 +31,12 @@
       <nav class="nav-links" aria-label="Main navigation">
         <a href="/#how-it-works">How it works</a>
         <a href="/#features">Series</a>
-        <a href="/#rhythms">Modes</a>
-        <a href="/compare" aria-current="page">Compare</a>
-        <a href="/support">Support</a>
+        <a href="/#editions">Editions</a>
+        <a href="/compare/" aria-current="page">Compare</a>
+        <a href="/#questions">FAQ</a>
+        <a href="/support/">Support</a>
       </nav>
-      <a class="nav-buy" data-gumroad-slot="compare_nav" href="https://melnikov28.gumroad.com/l/screen-pause-for-macos?utm_source=screenpause_site&amp;utm_medium=web&amp;utm_content=compare_nav" target="_blank" rel="noopener">Get Screen Pause <span aria-hidden="true">↗</span></a>
+      <a class="nav-buy" href="#compare-cta">Choose edition · $19.99</a>
     </header>
   </div>
 
@@ -49,8 +50,53 @@
       </p>
     </header>
 
+    <section class="compare-section" id="editions" aria-labelledby="editions-matrix-title">
+      <h2 id="editions-matrix-title">Direct DMG vs. Mac App Store edition</h2>
+      <p class="compare-copy">
+        Both Screen Pause editions cost <strong>$19.99 one-time</strong> and share the same scheduling engine, independent merging series, Adaptive and Breathing rhythms, and build-verified zero-network architecture. Choose based on whether you can grant macOS input permissions.
+      </p>
+      <div class="compare-table-wrap" role="region" aria-label="Direct DMG versus Mac App Store comparison" tabindex="0">
+        <table class="compare-table compare-table-compact">
+          <thead>
+            <tr>
+              <th scope="col">Dimension</th>
+              <th scope="col" class="col-highlight">Direct DMG (Gumroad)</th>
+              <th scope="col">Mac App Store (App Sandbox)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">macOS permissions</th>
+              <td class="col-highlight">Requires Accessibility &amp; Input Monitoring</td>
+              <td><strong>Zero extra permissions</strong> (ideal for work / MDM Macs)</td>
+            </tr>
+            <tr>
+              <th scope="row">Pause enforcement</th>
+              <td class="col-highlight"><strong>System-wide input blocking</strong> across every display + Ctrl–Opt–Cmd–Esc exit</td>
+              <td>Standard macOS full-screen blackout windows with local in-pause commands</td>
+            </tr>
+            <tr>
+              <th scope="row">Media &amp; backlight</th>
+              <td class="col-highlight">Can pause active system media &amp; safely restore keyboard backlight</td>
+              <td>Leaves media playback and keyboard backlight under macOS control</td>
+            </tr>
+            <tr>
+              <th scope="row">Idle away-time</th>
+              <td class="col-highlight">Counts ordinary keyboard/mouse inactivity as rest (when media is not playing)</td>
+              <td>Does not infer rest from idle input; explicit system lock/sleep can count</td>
+            </tr>
+            <tr>
+              <th scope="row">Purchasing &amp; teams</th>
+              <td class="col-highlight">$19.99 solo · Team 5-Pack ($79) &amp; 10-Pack ($149) with itemized receipts</td>
+              <td>$19.99 solo via Apple App Store; automatic App Store updates</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section class="compare-section" aria-labelledby="matrix-title">
-      <h2 id="matrix-title">Side-by-side overview</h2>
+      <h2 id="matrix-title">Side-by-side vs. other Mac break apps</h2>
       <div class="compare-table-wrap" role="region" aria-label="macOS break reminder comparison table" tabindex="0">
         <table class="compare-table">
           <thead>
@@ -65,36 +111,28 @@
           </thead>
           <tbody>
             <tr>
-              <th scope="row">Pricing model</th>
-              <td class="col-highlight"><strong>$19.99 one-time</strong><br>No subscription or account</td>
-              <td>$19 (1 Mac, 1 yr updates) / $29 (2 Macs) · 7-day trial · Setapp</td>
-              <td>Free &amp; open source (MIT)</td>
-              <td>Free &amp; open source</td>
-              <td>Free core + optional supporter IAP ($5–$20) · Setapp</td>
-            </tr>
-            <tr>
-              <th scope="row">Permissions &amp; corporate/MDM Macs</th>
-              <td class="col-highlight"><strong>Two editions:</strong> Direct DMG (Accessibility + Input Monitoring) or sandboxed Mac App Store edition (zero extra permissions)</td>
-              <td>Direct / MAS / Setapp; standard macOS permissions for smart detection</td>
-              <td>Direct macOS app; uses system permissions for input locking</td>
-              <td>Cross-platform (Electron); standard desktop overlay</td>
-              <td>Direct / Setapp; standard macOS app</td>
+              <th scope="row">Multiple schedules &amp; merging</th>
+              <td class="col-highlight"><strong>Concurrent independent merging series:</strong> active work time only; short pauses freeze and preserve long-series progress (even non-divisible pairs like 25/2 + 60/5) and merge when due together</td>
+              <td>Short + long breaks with Smart Pause</td>
+              <td>Disables overlapping regular schedules; separate skippable eye breaks</td>
+              <td>Mini-breaks + long breaks expressed as multiples of mini-breaks</td>
+              <td>Flexible custom break schedules</td>
             </tr>
             <tr>
               <th scope="row">Pause enforcement</th>
               <td class="col-highlight">Every display black, no ordinary Skip/Close; system-wide input block (Direct) or full-screen shield (MAS); <kbd>Ctrl–Opt–Cmd–Esc</kbd> release</td>
               <td>Full-screen blur/overlay with configurable skip/postpone &amp; iPhone Mirror</td>
-              <td>3 strictness levels including mouse/keyboard input lock</td>
-              <td>Visual prompt / strict overlay (can be configured)</td>
+              <td>3 strictness levels including native mouse/keyboard input lock</td>
+              <td>Visual prompt / strict overlay (configurable)</td>
               <td>Full-screen themed overlay with optional skip/postpone</td>
             </tr>
             <tr>
-              <th scope="row">Multiple schedules</th>
-              <td class="col-highlight"><strong>Independent merging series:</strong> active work time only; short pauses preserve longer-series progress and merge when due together</td>
-              <td>Short + long breaks with Smart Pause</td>
-              <td>Interval lock schedule with meeting awareness</td>
-              <td>Mini-breaks + long breaks with break ideas</td>
-              <td>Flexible custom break schedules</td>
+              <th scope="row">Permissions &amp; work / MDM Macs</th>
+              <td class="col-highlight"><strong>Two editions:</strong> Direct DMG (Accessibility + Input Monitoring) or sandboxed Mac App Store edition (zero extra permissions)</td>
+              <td>Direct / MAS / Setapp; standard macOS permissions for smart detection</td>
+              <td>Direct macOS app; uses system permissions for input locking</td>
+              <td>Cross-platform (Electron); standard desktop overlay</td>
+              <td>Direct / Setapp; standard macOS app</td>
             </tr>
             <tr>
               <th scope="row">Rhythms &amp; adaptation</th>
@@ -106,11 +144,19 @@
             </tr>
             <tr>
               <th scope="row">Network &amp; privacy</th>
-              <td class="col-highlight"><strong>Build-verified offline:</strong> automated build test fails if any network framework or socket symbol is linked</td>
+              <td class="col-highlight"><strong>Build-verified offline:</strong> release test suite fails if network frameworks or socket symbols are linked; zero accounts or telemetry</td>
               <td>Local app with online licensing / iOS sync option</td>
               <td>Open-source local app (inspectable source)</td>
               <td>Open-source local app</td>
               <td>Local app</td>
+            </tr>
+            <tr>
+              <th scope="row">Pricing &amp; trial</th>
+              <td class="col-highlight"><strong>$19.99 one-time</strong> · No subscription, no account, no free trial (25s real-Mac video &amp; 10s preview)</td>
+              <td>$19 (1 Mac, 1 yr updates) / $29 (2 Macs) · 7-day trial · Setapp</td>
+              <td>Free &amp; open source (MIT)</td>
+              <td>Free &amp; open source</td>
+              <td>Free core + optional supporter IAP ($5–$20) · Setapp</td>
             </tr>
             <tr>
               <th scope="row">Automation &amp; platforms</th>
@@ -134,49 +180,51 @@
       <div class="compare-grid">
         <article class="compare-card">
           <h3>Pick StandLock or Stretchly if…</h3>
-          <p>You want a free, open-source break tool first — especially <strong>StandLock</strong> if you want MIT-licensed native input locking on macOS, or <strong>Stretchly</strong> if you work across Linux and Windows too.</p>
+          <p>You want a free, open-source break tool first — especially <strong>StandLock</strong> if a single lock schedule with MIT-licensed native input blocking is enough on macOS, or <strong>Stretchly</strong> if you also work on Linux and Windows.</p>
         </article>
         <article class="compare-card">
           <h3>Pick LookAway or Time Out if…</h3>
-          <p>You already subscribe to <strong>Setapp</strong>, want a 7-day trial with iPhone Mirror sync (LookAway), or want themed visual overlays and a free core tier (Time Out).</p>
+          <p>You already subscribe to <strong>Setapp</strong>, want a 7-day trial with iPhone Mirror sync (LookAway), or prefer themed visual overlays and a free core tier (Time Out).</p>
         </article>
         <article class="compare-card compare-card-accent">
           <h3>Pick Screen Pause if…</h3>
-          <p>You keep dismissing soft reminders and want <strong>independent merging series</strong> (e.g. 10/1 + 60/5 with preserved work progress), <strong>Adaptive/Breathing rhythms</strong> with protected limits, <strong>build-verified zero networking</strong>, or a <strong>zero-permission sandboxed Mac App Store edition</strong> for locked-down work Macs.</p>
+          <p>You want <strong>concurrent independent merging series</strong> (e.g. 10/1 + 60/5 or 25/2 + 60/5 with preserved active work progress), <strong>Adaptive/Breathing rhythms</strong> with protected limits, <strong>static-checked zero-network builds</strong>, or a <strong>zero-permission Mac App Store edition</strong> for locked-down work Macs.</p>
         </article>
       </div>
     </section>
 
-    <section class="compare-section" aria-labelledby="verify-title">
-      <h2 id="verify-title">Verify the zero-network claim yourself</h2>
+    <section class="compare-section" id="verify" aria-labelledby="verify-title">
+      <h2 id="verify-title">Verify the linked-library check yourself</h2>
       <p class="compare-copy">
-        Screen Pause does not just promise zero telemetry in a privacy policy — our release test suite fails the build if
-        <code>CFNetwork</code>, <code>Network.framework</code>, <code>WebKit</code>, or socket/URL session symbols are linked
-        (verified on both Direct DMG and Mac App Store builds).
-        After installing Screen Pause, you can check the binary directly in Terminal:
+        Every release build of Screen Pause (both Direct DMG and Mac App Store, arm64 &amp; x86_64) runs an automated test that fails if
+        <code>CFNetwork</code>, <code>Network.framework</code>, <code>WebKit</code>, or socket/URLSession symbols are linked into the binary.
+        Static symbol inspection confirms zero linked networking frameworks and complements our written zero-telemetry privacy commitment. After installing Screen Pause, run:
       </p>
-      <pre class="verify-code"><code>otool -L "/Applications/Screen Pause.app/Contents/MacOS/ScreenPause"
+      <div class="verify-wrap">
+        <pre class="verify-code" id="verify-cmd"><code>otool -L "/Applications/Screen Pause.app/Contents/MacOS/ScreenPause"
 nm -u "/Applications/Screen Pause.app/Contents/MacOS/ScreenPause" | grep -E "NSURLSession|CFNetwork|socket|connect"</code></pre>
+        <button class="copy-btn" type="button" data-copy-target="verify-cmd">Copy</button>
+      </div>
       <p class="compare-copy">
-        The second command prints nothing: no network frameworks, no telemetry SDKs, no license server calls.
+        The second command prints nothing: zero linked network frameworks, zero telemetry SDKs, zero license-server calls.
       </p>
     </section>
 
-    <section class="compare-cta" aria-labelledby="compare-cta-title">
+    <section class="compare-cta" id="compare-cta" aria-labelledby="compare-cta-title">
       <p class="section-label">One-time purchase · macOS 13+</p>
       <h2 id="compare-cta-title">Ready for breaks you actually take?</h2>
       <div class="store-links">
-        <a class="store-button" data-gumroad-slot="compare_cta" href="https://melnikov28.gumroad.com/l/screen-pause-for-macos?utm_source=screenpause_site&amp;utm_medium=web&amp;utm_content=compare_cta" target="_blank" rel="noopener">
+        <a class="store-button" data-gumroad-slot="compare_cta" href="https://melnikov28.gumroad.com/l/screen-pause-for-macos?utm_source=screenpause_site&amp;utm_medium=web&amp;utm_campaign=site&amp;utm_content=compare_cta" target="_blank" rel="noopener">
           <span>Get Direct DMG on Gumroad <span class="store-price">— $19.99</span></span>
           <span aria-hidden="true">↗</span>
         </a>
-        <a class="store-button store-button-secondary" href="https://apps.apple.com/app/id6806326339" target="_blank" rel="noopener">
+        <a class="store-button store-button-secondary" data-mas-slot="site_compare" href="https://apps.apple.com/app/apple-store/id6806326339?pt=129210440&amp;ct=site_compare&amp;mt=8" target="_blank" rel="noopener">
           <span>Mac App Store <span class="store-price">— $19.99</span></span>
           <span aria-hidden="true">↗</span>
         </a>
       </div>
-      <p class="purchase-note">USD · One-time purchase · Apple silicon &amp; Intel · Direct DMG or zero-permission Mac App Store</p>
-      <p class="mas-note">Need team licenses? Gumroad offers itemized receipts plus Team 5-Pack ($79) and 10-Pack ($149).</p>
+      <p class="purchase-note">USD · One-time purchase · No free trial · Direct DMG or zero-permission Mac App Store</p>
+      <p class="mas-note">Need team licenses? <a data-gumroad-slot="compare_teams" href="https://melnikov28.gumroad.com/l/screen-pause-for-macos?utm_source=screenpause_site&amp;utm_medium=web&amp;utm_campaign=site&amp;utm_content=compare_teams" target="_blank" rel="noopener">Gumroad offers Team 5-Pack ($79) and 10-Pack ($149)</a> with itemized receipts (Direct DMG edition).</p>
     </section>
   </main>
 
@@ -184,10 +232,10 @@ nm -u "/Applications/Screen Pause.app/Contents/MacOS/ScreenPause" | grep -E "NSU
     <a class="brand" href="/">Screen Pause</a>
     <p>Made by Konstantin Melnikov.</p>
     <nav aria-label="Footer navigation">
-      <a href="/compare">Compare</a>
+      <a href="/compare/">Compare</a>
       <a href="/#evidence">Research</a>
-      <a href="/privacy">Privacy</a>
-      <a href="/support">Support</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/support/">Support</a>
     </nav>
   </footer>
 

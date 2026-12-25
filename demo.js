@@ -1,4 +1,6 @@
 (() => {
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   function sanitizeTag(value) {
     if (!value) return "";
     return value.trim().replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 48);
@@ -20,62 +22,235 @@
       if (slot) url.searchParams.set("utm_content", slot);
       link.href = url.toString();
     });
+
+    if (source) {
+      const masCampaign = sanitizeTag(`src_${source}`).slice(0, 30);
+      document.querySelectorAll("a[data-mas-slot]").forEach((link) => {
+        const url = new URL(link.href);
+        url.searchParams.set("ct", masCampaign);
+        link.href = url.toString();
+      });
+    }
+
+    // Propagate allowlisted campaign params across internal pages without cookies or storage
+    document.querySelectorAll('a[href^="/"]').forEach((link) => {
+      const rawHref = link.getAttribute("href");
+      if (!rawHref || rawHref.startsWith("//")) return;
+      if (/\.(png|jpe?g|webp|mp4|webm|pdf)$/i.test(rawHref)) return;
+      const url = new URL(rawHref, window.location.origin);
+      if (source && !url.searchParams.has("utm_source")) url.searchParams.set("utm_source", source);
+      if (medium && !url.searchParams.has("utm_medium")) url.searchParams.set("utm_medium", medium);
+      if (campaign && !url.searchParams.has("utm_campaign")) url.searchParams.set("utm_campaign", campaign);
+      link.setAttribute("href", `${url.pathname}${url.search}${url.hash}`);
+    });
+  }
+
+  function setupVideoPlayback() {
+    const video = document.querySelector("video[data-tour-video]");
+    if (!video) return;
+
+    if (!reducedMotion && "IntersectionObserver" in window) {
+      let userPaused = false;
+      video.addEventListener("pause", () => {
+        if (!video.ended && video.dataset.autoPausing !== "1") userPaused = true;
+      });
+      video.addEventListener("play", () => {
+        userPaused = false;
+      });
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              if (!userPaused && video.paused) {
+                if (video.dataset.startedOnce !== "1") {
+                  video.currentTime = 0;
+                  video.dataset.startedOnce = "1";
+                }
+                video.play().catch(() => {});
+              }
+            } else if (!video.paused) {
+              video.dataset.autoPausing = "1";
+              video.pause();
+              window.setTimeout(() => {
+                delete video.dataset.autoPausing;
+              }, 0);
+            }
+          });
+        },
+        { threshold: 0.35 }
+      );
+      observer.observe(video);
+    }
+
+    document.querySelectorAll("[data-replay-tour]").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        video.currentTime = 0;
+        video.play().catch(() => {});
+      });
+    });
+  }
+
+  function setupCopyButtons() {
+    document.querySelectorAll("[data-copy-target]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.getAttribute("data-copy-target");
+        const el = targetId ? document.getElementById(targetId) : null;
+        if (!el) return;
+        const text = el.textContent.trim();
+        const original = btn.textContent;
+        const markCopied = () => {
+          btn.textContent = "Copied";
+          window.setTimeout(() => {
+            btn.textContent = original;
+          }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(markCopied).catch(() => {
+            btn.textContent = "Select & copy";
+          });
+          return;
+        }
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        const ok = document.execCommand && document.execCommand("copy");
+        document.body.removeChild(area);
+        btn.textContent = ok ? "Copied" : "Select & copy";
+        window.setTimeout(() => {
+          btn.textContent = original;
+        }, 1800);
+      });
+    });
+  }
+
+  function queryDemoElements() {
+    return {
+      triggers: document.querySelectorAll("[data-open-demo], #open-demo"),
+      dialog: document.getElementById("pause-demo"),
+      closeBtn: document.getElementById("demo-close"),
+      extendBtn: document.getElementById("demo-extend"),
+      timerEl: document.getElementById("demo-timer"),
+      statusEl: document.getElementById("demo-status"),
+      nudgeEl: document.getElementById("demo-nudge"),
+      progressBar: document.getElementById("demo-progress-bar"),
+    };
+  }
+
+  function setupInteractiveDemo() {
+    const dom = queryDemoElements();
+    if (!dom.triggers.length || !dom.dialog || !dom.closeBtn || !dom.timerEl) return;
+
+    const state = { timerId: null, finishId: null, nudgeId: null, lastTrigger: null, totalMs: 10000, endsAt: 0 };
+
+    function clearTimers() {
+      if (state.timerId !== null) window.clearInterval(state.timerId);
+      if (state.finishId !== null) window.clearTimeout(state.finishId);
+      if (state.nudgeId !== null) window.clearTimeout(state.nudgeId);
+      state.timerId = null;
+      state.finishId = null;
+      state.nudgeId = null;
+    }
+
+    function stopDemo() {
+      clearTimers();
+      document.body.classList.remove("pause-is-open");
+      dom.dialog.classList.remove("is-nudged", "is-complete");
+      if (dom.dialog.open) dom.dialog.close();
+      if (state.lastTrigger && typeof state.lastTrigger.focus === "function") {
+        state.lastTrigger.focus();
+        state.lastTrigger = null;
+      }
+    }
+
+    function updateCountdown(remainingMs) {
+      const remainingSec = Math.max(0, Math.ceil(remainingMs / 1000));
+      const unit = remainingSec === 1 ? "second" : "seconds";
+      dom.timerEl.textContent = `${remainingSec} ${unit}`;
+      dom.timerEl.setAttribute("aria-label", `${remainingSec} ${unit} remaining`);
+      if (dom.progressBar) {
+        const pct = Math.max(0, Math.min(100, (remainingMs / state.totalMs) * 100));
+        dom.progressBar.style.width = `${pct}%`;
+      }
+    }
+
+    function flashInputBlocked() {
+      if (!dom.dialog.open || dom.dialog.classList.contains("is-complete")) return;
+      dom.dialog.classList.add("is-nudged");
+      if (dom.nudgeEl) {
+        dom.nudgeEl.textContent = "Normal input reveals the timer — it does not dismiss the pause.";
+      }
+      if (state.nudgeId !== null) window.clearTimeout(state.nudgeId);
+      state.nudgeId = window.setTimeout(() => {
+        dom.dialog.classList.remove("is-nudged");
+      }, 2200);
+    }
+
+    function completeDemo() {
+      clearTimers();
+      dom.dialog.classList.add("is-complete");
+      dom.timerEl.textContent = "Break complete — control returned.";
+      if (dom.statusEl) dom.statusEl.textContent = "10-second preview finished. Control returned.";
+      if (dom.progressBar) dom.progressBar.style.width = "0%";
+      state.finishId = window.setTimeout(stopDemo, 1100);
+    }
+
+    dom.triggers.forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        if (dom.dialog.open) return;
+        state.lastTrigger = trigger;
+        state.totalMs = 10000;
+        state.endsAt = Date.now() + state.totalMs;
+        dom.dialog.classList.remove("is-nudged", "is-complete");
+        if (dom.nudgeEl) dom.nudgeEl.textContent = "Try pressing any key or clicking — Escape exits this browser preview.";
+        if (dom.statusEl) dom.statusEl.textContent = "10-second blackout preview started. Press Escape to exit early.";
+        updateCountdown(state.totalMs);
+        dom.dialog.showModal();
+        dom.dialog.focus({ preventScroll: true });
+        document.body.classList.add("pause-is-open");
+        state.timerId = window.setInterval(() => {
+          const remainingMs = Math.max(0, state.endsAt - Date.now());
+          updateCountdown(remainingMs);
+          if (remainingMs === 0) completeDemo();
+        }, reducedMotion ? 1000 : 100);
+      });
+    });
+
+    if (dom.extendBtn) {
+      dom.extendBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!dom.dialog.open || dom.dialog.classList.contains("is-complete")) return;
+        state.endsAt += 5000;
+        state.totalMs += 5000;
+        updateCountdown(Math.max(0, state.endsAt - Date.now()));
+        if (dom.nudgeEl) dom.nudgeEl.textContent = "Added 5 seconds (in the Mac app you can add 1, 2, or 3 minutes).";
+      });
+    }
+
+    dom.dialog.addEventListener("click", (e) => {
+      if (e.target === dom.closeBtn || dom.closeBtn.contains(e.target)) return;
+      if (dom.extendBtn && (e.target === dom.extendBtn || dom.extendBtn.contains(e.target))) return;
+      flashInputBlocked();
+    });
+
+    dom.dialog.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" || e.key === "Tab") return;
+      if (document.activeElement === dom.closeBtn || document.activeElement === dom.extendBtn) {
+        if (e.key === "Enter" || e.key === " ") return;
+      }
+      e.preventDefault();
+      flashInputBlocked();
+    });
+
+    dom.closeBtn.addEventListener("click", stopDemo);
+    dom.dialog.addEventListener("close", stopDemo);
   }
 
   applyCookielessAttribution();
-
-  const triggers = document.querySelectorAll("[data-open-demo], #open-demo");
-  const dialog = document.getElementById("pause-demo");
-  const closeBtn = document.getElementById("demo-close");
-  const timerEl = document.getElementById("demo-timer");
-  const progressBar = document.getElementById("demo-progress-bar");
-  if (!triggers.length || !dialog || !closeBtn || !timerEl) return;
-
-  const DURATION_MS = 10000;
-  let timerId = null;
-  let lastTrigger = null;
-
-  function stopDemo() {
-    if (timerId !== null) {
-      window.clearInterval(timerId);
-      timerId = null;
-    }
-    document.body.classList.remove("pause-is-open");
-    if (dialog.open) dialog.close();
-    if (lastTrigger && typeof lastTrigger.focus === "function") {
-      lastTrigger.focus();
-      lastTrigger = null;
-    }
-  }
-
-  function updateCountdown(remainingMs) {
-    const remainingSec = Math.max(0, Math.ceil(remainingMs / 1000));
-    const unit = remainingSec === 1 ? "second" : "seconds";
-    timerEl.textContent = `${remainingSec} ${unit}`;
-    timerEl.setAttribute("aria-label", `${remainingSec} ${unit} remaining`);
-    if (progressBar) {
-      const pct = Math.max(0, Math.min(100, (remainingMs / DURATION_MS) * 100));
-      progressBar.style.width = `${pct}%`;
-    }
-  }
-
-  triggers.forEach((trigger) => {
-    trigger.addEventListener("click", () => {
-      if (dialog.open) return;
-      lastTrigger = trigger;
-      const startedAt = Date.now();
-      updateCountdown(DURATION_MS);
-      dialog.showModal();
-      document.body.classList.add("pause-is-open");
-      timerId = window.setInterval(() => {
-        const remainingMs = Math.max(0, DURATION_MS - (Date.now() - startedAt));
-        updateCountdown(remainingMs);
-        if (remainingMs === 0) stopDemo();
-      }, 100);
-    });
-  });
-
-  closeBtn.addEventListener("click", stopDemo);
-  dialog.addEventListener("close", stopDemo);
-  dialog.addEventListener("cancel", stopDemo);
+  setupVideoPlayback();
+  setupCopyButtons();
+  setupInteractiveDemo();
 })();
