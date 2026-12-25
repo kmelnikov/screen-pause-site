@@ -1,4 +1,13 @@
-const TRACKED_PATHS = new Set(["/", "/compare", "/compare/", "/support", "/support/", "/privacy", "/privacy/"]);
+const TRACKED_PATHS = new Set([
+  "/",
+  "/compare",
+  "/compare/",
+  "/support",
+  "/support/",
+  "/privacy",
+  "/privacy/",
+  "/downloads/Screen-Pause-Demo-1.6.68.dmg",
+]);
 const BOT_UA_RE = /bot|crawl|spider|slurp|mediapartners|facebookexternalhit|curl|wget|python|headless|lighthouse|uptime|monitor|pingdom|ahrefs|semrush/i;
 
 function cleanTag(value, fallback) {
@@ -27,7 +36,9 @@ export function extractPageView(request) {
 
   const url = new URL(request.url);
   if (!TRACKED_PATHS.has(url.pathname)) return null;
-  const path = url.pathname === "/" || url.pathname.endsWith("/") ? url.pathname : `${url.pathname}/`;
+  const path = url.pathname === "/" || url.pathname.endsWith("/") || url.pathname.endsWith(".dmg")
+    ? url.pathname
+    : `${url.pathname}/`;
   const selfHost = url.hostname.toLowerCase().replace(/^www\./, "");
   const refererHost = parseRefererHost(request.headers.get("referer"), selfHost);
   const utmSource = cleanTag(url.searchParams.get("utm_source") || url.searchParams.get("ref"), "none");

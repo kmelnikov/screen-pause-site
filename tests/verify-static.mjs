@@ -20,6 +20,7 @@ test("CNAME, SEO discovery files, trailing-slash sitemap, and static assets exis
     "demo-25s.mp4",
     "demo-25s.webm",
     "demo-25s-poster.jpg",
+    "downloads/Screen-Pause-Demo-1.6.68.dmg",
     "compare/index.html",
     "screenshots/manual-pause.jpg",
     "screenshots/auto-pause-series.png",
@@ -62,7 +63,8 @@ test("home page promotes 25s tour without eager autoplay, includes edition compa
   assert.doesNotMatch(home, /\bTTT\b/, "Do not leak internal TTT acronym in public markup");
   assert.match(home, /id="editions"/);
   assert.match(home, /id="trial-and-updates"/);
-  assert.match(home, /No free trial/);
+  assert.match(home, /\/downloads\/Screen-Pause-Demo-1\.6\.68\.dmg/);
+  assert.doesNotMatch(home, /No free trial/i);
   assert.match(home, /requires neither Accessibility nor Input Monitoring/);
   assert.match(home, /aria-label="Screen Pause setup"/);
   assert.match(home, /<script src="\/demo\.js" defer><\/script>/);
@@ -168,6 +170,13 @@ test("Cloudflare Pages server-side middleware logs non-PII pageviews, filters bo
     headers: { "user-agent": "Mozilla/5.0 (Macintosh)" },
   });
   assert.equal(extractPageView(assetReq), null);
+
+  const demoReq = new Request("https://screenpause.melnikov.pl/downloads/Screen-Pause-Demo-1.6.68.dmg?utm_source=hn", {
+    headers: { "user-agent": "Mozilla/5.0 (Macintosh)" },
+  });
+  const demoPoint = extractPageView(demoReq);
+  assert.equal(demoPoint.blobs[0], "/downloads/Screen-Pause-Demo-1.6.68.dmg");
+  assert.equal(demoPoint.blobs[2], "hn");
 
   const recorded = [];
   const res = await onRequest({
