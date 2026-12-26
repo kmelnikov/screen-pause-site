@@ -48,13 +48,13 @@
     <section id="verify">
       <h2>Build-verified zero networking</h2>
       <p>
-        Every release build (Direct DMG and Mac App Store, Apple silicon and
-        Intel) runs an automated test that fails the build if
-        <code>CFNetwork</code>, <code>Network.framework</code>,
-        <code>WebKit</code>, or socket/URLSession symbols are linked into the
-        app binary. Static symbol inspection confirms zero linked network
-        libraries and backs up our zero-telemetry commitment. After installing
-        Screen Pause, you can inspect the binary directly in Terminal:
+        The Screen Pause release suite checks that no macOS networking
+        frameworks (<code>CFNetwork</code>, <code>Network.framework</code>,
+        <code>WebKit</code>) or socket/URLSession symbols are linked into the
+        compiled binary, and the Demo build verifies both Apple silicon and
+        Intel slices explicitly. Static symbol inspection confirms zero linked
+        network libraries and backs up our zero-telemetry commitment. After
+        installing Screen Pause, you can inspect the binary directly in Terminal:
       </p>
       <div class="verify-wrap">
         <pre class="verify-code" id="privacy-verify-cmd"><code>otool -L "/Applications/Screen Pause.app/Contents/MacOS/ScreenPause"

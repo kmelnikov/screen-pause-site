@@ -64,7 +64,8 @@ test("home page promotes 25s tour without eager autoplay, includes edition compa
   assert.match(home, /id="editions"/);
   assert.match(home, /id="trial-and-updates"/);
   assert.match(home, /\/downloads\/Screen-Pause-Demo-1\.6\.68\.dmg/);
-  assert.doesNotMatch(home, /No free trial/i);
+  assert.match(home, /Zero cookies or JS tracking/);
+  assert.doesNotMatch(home, /No free trial|25\/2 and 60\/5 stay completely independent|No account or website tracking/i);
   assert.match(home, /requires neither Accessibility nor Input Monitoring/);
   assert.match(home, /aria-label="Screen Pause setup"/);
   assert.match(home, /<script src="\/demo\.js" defer><\/script>/);
@@ -147,7 +148,16 @@ test("support and privacy pages preserve anchors, include Apple purchase help, b
   }
 });
 
-test("Cloudflare Pages server-side middleware logs non-PII pageviews, filters bots/assets, and leaves responses untouched", async () => {
+test("Cloudflare Pages server-side middleware blocks internal repo paths, filters 206/IP/PII, and survives analytics errors", async () => {
+  for (const blocked of ["/wrangler.toml", "/scripts/cf-traffic.sh", "/tests/verify-static.mjs", "/CNAME", "/.nojekyll"]) {
+    const res = await onRequest({
+      request: new Request(`https://screenpause.melnikov.pl${blocked}`),
+      env: {},
+      next: async () => new Response("leaked", { status: 200 }),
+    });
+    assert.equal(res.status, 404, `Internal path must return 404: ${blocked}`);
+  }
+
   const req = new Request("https://screenpause.melnikov.pl/compare?utm_source=hn&utm_campaign=launch", {
     headers: {
       "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)",
@@ -160,6 +170,15 @@ test("Cloudflare Pages server-side middleware logs non-PII pageviews, filters bo
     doubles: [1],
     indexes: ["/compare/"],
   });
+
+  const piiReq = new Request("https://screenpause.melnikov.pl/?utm_source=customer_4827&ref=user_999", {
+    headers: {
+      "user-agent": "Mozilla/5.0 (Macintosh)",
+      referer: "http://192.0.2.9/private",
+    },
+  });
+  const piiPoint = extractPageView(piiReq);
+  assert.deepEqual(piiPoint.blobs, ["/", "direct", "none", "none", "UNKNOWN"]);
 
   const botReq = new Request("https://screenpause.melnikov.pl/", {
     headers: { "user-agent": "Googlebot/2.1" },
@@ -179,12 +198,18 @@ test("Cloudflare Pages server-side middleware logs non-PII pageviews, filters bo
   assert.equal(demoPoint.blobs[2], "hn");
 
   const recorded = [];
-  const res = await onRequest({
-    request: req,
+  const res206 = await onRequest({
+    request: demoReq,
     env: { PAGE_LOGS: { writeDataPoint: (dp) => recorded.push(dp) } },
+    next: async () => new Response("partial", { status: 206 }),
+  });
+  assert.equal(res206.status, 206);
+  assert.equal(recorded.length, 0, "206 Partial Content must not inflate DMG download counts");
+
+  const resThrowing = await onRequest({
+    request: req,
+    env: { PAGE_LOGS: { writeDataPoint: () => { throw new Error("quota"); } } },
     next: async () => new Response("ok", { status: 200 }),
   });
-  assert.equal(res.status, 200);
-  assert.equal(recorded.length, 1);
-  assert.equal(recorded[0].blobs[0], "/compare/");
+  assert.equal(resThrowing.status, 200, "Analytics exception must never break public response");
 });

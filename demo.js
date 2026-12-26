@@ -1,14 +1,26 @@
 (() => {
   const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const IP_LITERAL_RE = /^(?:\d{1,3}\.){3}\d{1,3}$|:/;
+  const PII_TAG_RE = /(?:^|[_-])(user|uid|cust|customer|client|email|mail|id)[_-]?\d|^\d{5,}$/i;
 
   function sanitizeTag(value) {
     if (!value) return "";
-    return value.trim().replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 48);
+    const cleaned = value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 32);
+    return !cleaned || PII_TAG_RE.test(cleaned) ? "" : cleaned;
+  }
+
+  function externalReferrerSource() {
+    if (!document.referrer || !/^https?:\/\//i.test(document.referrer)) return "";
+    const match = document.referrer.match(/^https?:\/\/([^/:?#]+)/i);
+    const host = match ? match[1].toLowerCase().replace(/^www\./, "") : "";
+    const selfHost = window.location.hostname.toLowerCase().replace(/^www\./, "");
+    if (!host || host === selfHost || IP_LITERAL_RE.test(host)) return "";
+    return sanitizeTag(host.replace(/\./g, "_"));
   }
 
   function applyCookielessAttribution() {
     const params = new URLSearchParams(window.location.search);
-    const source = sanitizeTag(params.get("utm_source") || params.get("ref"));
+    const source = sanitizeTag(params.get("utm_source")) || externalReferrerSource();
     const medium = sanitizeTag(params.get("utm_medium"));
     const campaign = sanitizeTag(params.get("utm_campaign"));
     if (!source && !medium && !campaign) return;
@@ -24,15 +36,15 @@
     });
 
     if (source) {
-      const masCampaign = sanitizeTag(`src_${source}`).slice(0, 30);
       document.querySelectorAll("a[data-mas-slot]").forEach((link) => {
         const url = new URL(link.href);
-        url.searchParams.set("ct", masCampaign);
+        const slot = sanitizeTag(link.getAttribute("data-mas-slot"));
+        const prefix = slot && slot !== "site" ? `${slot}_` : "src_";
+        url.searchParams.set("ct", `${prefix}${source}`.slice(0, 30));
         link.href = url.toString();
       });
     }
 
-    // Propagate allowlisted campaign params across internal pages without cookies or storage
     document.querySelectorAll('a[href^="/"]').forEach((link) => {
       const rawHref = link.getAttribute("href");
       if (!rawHref || rawHref.startsWith("//")) return;
@@ -52,7 +64,11 @@
     if (!reducedMotion && "IntersectionObserver" in window) {
       let userPaused = false;
       video.addEventListener("pause", () => {
-        if (!video.ended && video.dataset.autoPausing !== "1") userPaused = true;
+        if (video.dataset.autoPausing === "1") {
+          delete video.dataset.autoPausing;
+          return;
+        }
+        if (!video.ended) userPaused = true;
       });
       video.addEventListener("play", () => {
         userPaused = false;
@@ -71,9 +87,6 @@
             } else if (!video.paused) {
               video.dataset.autoPausing = "1";
               video.pause();
-              window.setTimeout(() => {
-                delete video.dataset.autoPausing;
-              }, 0);
             }
           });
         },
@@ -90,6 +103,19 @@
     });
   }
 
+  function copyWithFallback(text) {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    const ok = Boolean(document.execCommand && document.execCommand("copy"));
+    document.body.removeChild(area);
+    return ok;
+  }
+
   function setupCopyButtons() {
     document.querySelectorAll("[data-copy-target]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -98,31 +124,19 @@
         if (!el) return;
         const text = el.textContent.trim();
         const original = btn.textContent;
-        const markCopied = () => {
-          btn.textContent = "Copied";
+        const showStatus = (label) => {
+          btn.textContent = label;
           window.setTimeout(() => {
             btn.textContent = original;
           }, 1800);
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(markCopied).catch(() => {
-            btn.textContent = "Select & copy";
+          navigator.clipboard.writeText(text).then(() => showStatus("Copied")).catch(() => {
+            showStatus(copyWithFallback(text) ? "Copied" : "Select & copy");
           });
           return;
         }
-        const area = document.createElement("textarea");
-        area.value = text;
-        area.setAttribute("readonly", "");
-        area.style.position = "fixed";
-        area.style.opacity = "0";
-        document.body.appendChild(area);
-        area.select();
-        const ok = document.execCommand && document.execCommand("copy");
-        document.body.removeChild(area);
-        btn.textContent = ok ? "Copied" : "Select & copy";
-        window.setTimeout(() => {
-          btn.textContent = original;
-        }, 1800);
+        showStatus(copyWithFallback(text) ? "Copied" : "Select & copy");
       });
     });
   }
@@ -237,6 +251,7 @@
     });
 
     dom.dialog.addEventListener("keydown", (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === "Escape" || e.key === "Tab") return;
       if (document.activeElement === dom.closeBtn || document.activeElement === dom.extendBtn) {
         if (e.key === "Enter" || e.key === " ") return;
